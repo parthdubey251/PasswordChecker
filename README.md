@@ -7,16 +7,15 @@ A Java-based password strength analyzer that validates passwords using cybersecu
 
 ## Features
 
-- Password length validation (8–20 characters)
-- No blank spaces allowed
-- Common password detection
+- Password length validation
+- Blank space detection
 - Uppercase letter detection
 - Lowercase letter detection
 - Digit detection
 - Special character detection
 - Password strength scoring
-- Personalized suggestions
-
+- Java Swing GUI
+  
 ## Technologies Used
 
 - Java
