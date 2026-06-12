@@ -7,27 +7,43 @@ public class PasswordCheckGUI {
 
         JFrame frame = new JFrame("Password Strength Checker");
 
-        frame.setSize(450, 400);
+        frame.setSize(500, 450);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(null);
 
         JLabel label = new JLabel("Enter Password:");
         label.setBounds(20, 20, 120, 25);
 
-        JTextField passwordField = new JTextField();
+        JPasswordField passwordField = new JPasswordField();
         passwordField.setBounds(150, 20, 250, 25);
 
-        JButton button = new JButton("Check Password");
-        button.setBounds(130, 70, 170, 30);
+        JCheckBox showPassword = new JCheckBox("Show Password");
+        showPassword.setBounds(150, 50, 150, 20);
+
+        showPassword.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (showPassword.isSelected()) {
+                    passwordField.setEchoChar((char) 0);
+                } else {
+                    passwordField.setEchoChar('*');
+                }
+            }
+        });
+
+        JButton checkButton = new JButton("Check Password");
+        checkButton.setBounds(80, 85, 150, 30);
+
+        JButton clearButton = new JButton("Clear");
+        clearButton.setBounds(260, 85, 100, 30);
 
         JTextArea resultArea = new JTextArea();
-        resultArea.setBounds(20, 120, 390, 200);
+        resultArea.setBounds(20, 130, 440, 230);
         resultArea.setEditable(false);
 
-        button.addActionListener(new ActionListener() {
+        checkButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
 
-                String password = passwordField.getText();
+                String password = new String(passwordField.getPassword());
 
                 String[] commonPasswords = {
                     "password",
@@ -156,9 +172,20 @@ public class PasswordCheckGUI {
             }
         });
 
+        clearButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                passwordField.setText("");
+                resultArea.setText("");
+                showPassword.setSelected(false);
+                passwordField.setEchoChar('*');
+            }
+        });
+
         frame.add(label);
         frame.add(passwordField);
-        frame.add(button);
+        frame.add(showPassword);
+        frame.add(checkButton);
+        frame.add(clearButton);
         frame.add(resultArea);
 
         frame.setVisible(true);
